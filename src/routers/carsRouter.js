@@ -7,4 +7,7 @@ const carsRouter = new Router();
 carsRouter.route('/')
   .get(paginate, carControler.getAllCars)
 
+carsRouter.route('/:id')
+  .get(carControler.getCarById)
+
 module.exports = carsRouter;

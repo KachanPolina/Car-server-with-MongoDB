@@ -1,2 +1,6 @@
 GET http://127.0.0.1:5000/api/cars HTTP/1.1
 Content-Type: application/application/json
+
+###
+GET http://127.0.0.1:5000/api/cars/6b16c7ad42f4b2678b617829 HTTP/1.1
+Content-Type: application/application/json

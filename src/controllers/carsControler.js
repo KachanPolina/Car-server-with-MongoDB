@@ -30,6 +30,31 @@ class CarControler {
       next(error);
     }
   }
+
+  async getCarById(req, res, next) {
+    try {
+      const { id } = req.params;
+      const car = await Car.findById(id, 'brand model year color -_id');
+      if (car) {
+        console.log(`Car is: ${JSON.stringify(car, null, 2)}`);
+        res.status(200).json(car);
+      } else {
+        console.log(`Car has not been found`);
+        next(createError(404, `Car has not been found`));
+      }
+    } catch (error) {
+      console.log(error.message);
+      next(error);
+    }
+  }
+
+  async getCarByColor(req, res, next) {
+    try {
+      
+    } catch (error) {
+      
+    }
+  }
 }
 
 module.exports = new CarControler();
