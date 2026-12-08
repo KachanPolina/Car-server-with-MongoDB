@@ -50,9 +50,98 @@ class CarControler {
 
   async getCarByColor(req, res, next) {
     try {
-      
+      const { color } = req.query;
+      const cars = await Car.find(
+        { color: color },
+        'brand model year color -_id',
+      );
+      if (cars) {
+        console.log(`Cars are: ${JSON.stringify(cars, null, 2)}`);
+        res.status(200).json(cars);
+      } else {
+        console.log(`Cars has not been found`);
+        next(createError(404, `Cars has not been found`));
+      }
     } catch (error) {
-      
+      console.log(error.message);
+      next(error);
+    }
+  }
+
+  async getCarByBrand(req, res, next) {
+    try {
+      const { brand } = req.params;
+      const cars = await Car.find(
+        { brand: brand },
+        'brand model year color -_id',
+      );
+      if (cars) {
+        console.log(`Cars are: ${JSON.stringify(cars, null, 2)}`);
+        res.status(200).json(cars);
+      } else {
+        console.log(`Cars has not been found`);
+        next(createError(404, `Cars has not been found`));
+      }
+    } catch (error) {
+      console.log(error.message);
+      next(error);
+    }
+  }
+
+  async addCar(req, res, next) {
+    const body = req.body;
+    try {
+      const createdCar = new Car(body);
+      const savedCar = await createdCar.save();
+      if (savedCar) {
+        console.log('Save successfuly');
+        res.status(200).json(savedCar);
+      } else {
+        console.log(`Cannot create car`);
+        next(createError(404, `Cannot create car`));
+      }
+    } catch (error) {
+      console.log(error.message);
+      next(error);
+    }
+  }
+
+  async updateCar(req, res, next) {
+    const body = req.body;
+    const { id } = req.params;
+    try {
+      const updatedCar = await Car.findByIdAndUpdate(
+        id,
+        { $set: body },
+        { returnDocument: 'after', runValidators: true },
+      );
+      if (updatedCar) {
+        console.log('Change successfuly');
+        res.status(200).json(updatedCar);
+      } else {
+        console.log(`Cannot change car`);
+        next(createError(404, `Cannot change car`));
+      }
+    } catch (error) {
+      console.log(error.message);
+      next(error);
+    }
+  }
+
+  async deleteCar(req, res, next) {
+    const { id } = req.params;
+    try {
+      const deletedCar = await Car.findByIdAndUpdate(id);
+      if (deletedCar) {
+        console.log('Deleted successfully');
+        res.status(200).json(deletedCar);
+      } else {
+        console.log('Car not found');
+        next(createError(404, 'Car not found'));
+      }
+    } catch (error) {
+      console.log(error.message);
+      next(error);
     }
   }
 }

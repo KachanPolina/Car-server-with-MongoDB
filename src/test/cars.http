@@ -1,6 +1,43 @@
 GET http://127.0.0.1:5000/api/cars HTTP/1.1
-Content-Type: application/application/json
+Content-Type: application/json
 
-###
+### За id
 GET http://127.0.0.1:5000/api/cars/6b16c7ad42f4b2678b617829 HTTP/1.1
-Content-Type: application/application/json
+Content-Type: application/json
+
+### За кольором
+GET http://127.0.0.1:5000/api/cars?color=Black HTTP/1.1
+Content-Type: application/json
+
+
+### За брендом
+GET http://127.0.0.1:5000/api/cars/brand/Volvo HTTP/1.1
+Content-Type: application/json
+
+
+### Create
+POST http://127.0.0.1:5000/api/cars HTTP/1.1
+Content-Type: application/json
+
+{
+  "brand": "CoolBrand",
+  "model": "Unknown",
+  "year": 2020,
+  "color": "Pink",
+  "gear_type": "automatic",
+  "new": true,
+  "type_id": "6b16c7ad42f4b2678b617817"
+}
+
+### Update 
+PATCH http://127.0.0.1:5000/api/cars/6b1805331b236847b3bd4cb6 HTTP/1.1
+Content-Type: application/json
+
+{
+  "color": "Purple",
+  "year": 5000
+}
+
+
+### Delete
+DELETE http://127.0.0.1:5000/api/cars/6b1805331b236847b3bd4cb6 HTTP/1.1

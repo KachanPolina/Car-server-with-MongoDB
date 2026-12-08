@@ -1,0 +1,23 @@
+GET http://127.0.0.1:5000/api/types HTTP/1.1
+Content-Type: application/json
+
+### Create
+POST http://127.0.0.1:5000/api/types HTTP/1.1
+Content-Type: application/json
+
+{
+  "title": "Flying Car",
+  "description": "Ultra modern car"
+}
+
+### Update 
+PATCH http://127.0.0.1:5000/api/types/6b1813c018a7f2c35b77a38c HTTP/1.1
+Content-Type: application/json
+
+{
+  "description": "New cool car"
+}
+
+
+### Delete
+DELETE http://127.0.0.1:5000/api/types/6b1813c018a7f2c35b77a38c HTTP/1.1
