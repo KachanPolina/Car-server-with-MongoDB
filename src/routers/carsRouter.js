@@ -3,7 +3,7 @@ const carControler = require('../controllers/carsControler');
 const {
   paginate: { paginate },
   validate: { validateCar },
-  upload: {uploadCarImages}
+  upload: { uploadCarImages },
 } = require('../middlewares');
 
 const carsRouter = new Router();
@@ -15,6 +15,8 @@ carsRouter
   .post(validateCar, carControler.addCar);
 
 carsRouter.route('/brand/:brand').get(carControler.getCarByBrand);
+
+carsRouter.route('/types').get(carControler.getCarWithTypes);
 
 carsRouter
   .route('/:id')

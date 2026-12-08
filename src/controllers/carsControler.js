@@ -173,6 +173,31 @@ class CarControler {
       next(error);
     }
   }
+
+  async getCarWithTypes(req, res, next) {
+    try {
+      const cars = await Car.aggregate([
+        {
+          $lookup: {
+            from: 'types',
+            localField: 'type_id',
+            foreignField: '_id',
+            as: 'carType',
+          },
+        },
+      ]);
+      if (cars) {
+        console.log(`Result is: ${JSON.stringify(cars, null, 2)}`);
+        res.status(200).json(cars);
+      } else {
+        console.log('Some problems');
+        next(createError(404, 'Some problems'));
+      }
+    } catch (error) {
+      console.log('Error is ', error.message);
+      next(error);
+    }
+  }
 }
 
 module.exports = new CarControler();
