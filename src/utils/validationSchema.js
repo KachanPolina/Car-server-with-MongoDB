@@ -15,3 +15,5 @@ module.exports.TYPE_SCHEMA = yup.object().shape({
   descrription: yup.string().min(1).max(100),
 })
 
+module.exports.MODEL_VALIDATION_SHEMA = yup.string().min(2).max(50).required();
+

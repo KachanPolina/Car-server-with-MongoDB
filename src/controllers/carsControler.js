@@ -144,6 +144,35 @@ class CarControler {
       next(error);
     }
   }
+
+  async changeImage(req, res, next) {
+    try {
+      const {
+        file: { filename },
+        params: { id },
+      } = req;
+
+      const updatedCar = await Car.findByIdAndUpdate(
+        id,
+        { logo: filename },
+        {
+          returnDocument: 'after',
+          runValidators: true,
+        },
+      );
+
+      if (updatedCar) {
+        console.log(`Result is: ${JSON.stringify(updatedCar, null, 2)}`);
+        res.status(200).json(updatedCar);
+      } else {
+        console.log('Car not found');
+        next(createError(404, 'Car not found'));
+      }
+    } catch (error) {
+      console.log('Error is ', error.message);
+      next(error);
+    }
+  }
 }
 
 module.exports = new CarControler();

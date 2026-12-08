@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const {MODEL_VALIDATION_SHEMA} = require('../utils/validationSchema')
 
 const { Schema } = mongoose;
 
@@ -11,6 +12,9 @@ const carSchema = new Schema(
     model: {
       type: String,
       required: true,
+      validate: {
+        validator: (value) => MODEL_VALIDATION_SHEMA.isValidSync(value)
+      }
     },
     year: {
       type: Number,
