@@ -50,7 +50,7 @@ class CarControler {
 
   async getCarByColor(req, res, next) {
     try {
-      const { color } = req.query;
+      const { color } = req.params;
       const cars = await Car.find(
         { color: color },
         'brand model year color -_id',

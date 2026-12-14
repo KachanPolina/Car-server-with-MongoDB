@@ -10,11 +10,12 @@ const carsRouter = new Router();
 
 carsRouter
   .route('/')
-  .get(carControler.getCarByColor)
   .get(paginate, carControler.getAllCars)
   .post(validateCar, carControler.addCar);
 
 carsRouter.route('/brand/:brand').get(carControler.getCarByBrand);
+
+carsRouter.route('/color/:color').get(carControler.getCarByColor);
 
 carsRouter.route('/types').get(carControler.getCarWithTypes);
 

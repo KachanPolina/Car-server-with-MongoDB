@@ -1,6 +1,5 @@
 const http = require('http');
 require('dotenv').config();
-const mongoose = require('mongoose');
 // --------------------------------
 const app = require('./src/app');
 const dbMongo = require('./src/models');

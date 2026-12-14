@@ -1,8 +1,8 @@
 const yup = require('yup');
 
 module.exports.PAGINATION_SCHEMA = yup.object().shape({
-  limit: yup.number().min(1).max(100).required(),
-  offset: yup.number().min(1).required(),
+  limit: yup.number().min(0).max(100).required(),
+  offset: yup.number().min(0).required(),
 })
 
 module.exports.CAR_SCHEMA = yup.object().shape({

@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const {MODEL_VALIDATION_SHEMA} = require('../utils/validationSchema')
+const {carEngineType, carGearType} = require('../constants')
 
 const { Schema } = mongoose;
 
@@ -24,14 +25,14 @@ const carSchema = new Schema(
     },
     engine_type: {
       type: String,
-      enum: ['petrol', 'diesel', 'electric', 'hybrid', 'gas'],
+      enum: carEngineType,
     },
     bodywork_type: {
       type: String,
     },
     gear_type: {
       type: String,
-      enum: ['manual', 'automatic', 'robot', 'variator'],
+      enum: carGearType,
     },
     new: {
       type: Boolean,

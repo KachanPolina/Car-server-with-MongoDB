@@ -6,7 +6,7 @@ GET http://127.0.0.1:5000/api/cars/6b16c7ad42f4b2678b617829 HTTP/1.1
 Content-Type: application/json
 
 ### За кольором
-GET http://127.0.0.1:5000/api/cars?color=Black HTTP/1.1
+GET http://127.0.0.1:5000/api/cars/color/Black HTTP/1.1
 Content-Type: application/json
 
 
@@ -45,4 +45,19 @@ DELETE http://127.0.0.1:5000/api/cars/6b1805331b236847b3bd4cb6 HTTP/1.1
 
 ### Aggregate
 GET http://127.0.0.1:5000/api/cars/types HTTP/1.1
+
+
+### Add image
+PATCH http://127.0.0.1:5000/api/cars/6b16c7ad42f4b2678b617827/images
+Content-Type: multipart/form-data; boundary=LoadCarImage
+
+--LoadCarImage
+Content-Disposition: form-data; name="carImage"; filename="car.jpeg"
+Content-Type: image/jpeg
+
+< ../public/images/car.jpeg
+--LoadCarImage--
+
+
+
 

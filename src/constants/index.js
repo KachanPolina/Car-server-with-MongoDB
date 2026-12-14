@@ -1,5 +1,15 @@
 const mongoose = require('mongoose');
 
+module.exports.carEngineType = [
+  'petrol',
+  'diesel',
+  'electric',
+  'hybrid',
+  'gas',
+];
+
+module.exports.carGearType = ['manual', 'automatic', 'robot', 'variator'];
+
 const typesIds = {
   trucks: new mongoose.Types.ObjectId(),
   passenger: new mongoose.Types.ObjectId(),
